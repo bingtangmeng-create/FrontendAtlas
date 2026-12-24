@@ -2,3 +2,7 @@ node_modules/
 unpackage/
 .hbuilderx/
 .DS_Store
+*.env
+*.log
+.vscode/
+.idea/
