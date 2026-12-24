@@ -17,6 +17,12 @@
 			"style": {
 				"navigationBarTitleText": "内容列表"
 			}
+		},
+		{
+			"path": "pages/detail/index",
+			"style": {
+				"navigationBarTitleText": "详情"
+			}
 		}
 	],
 	"globalStyle": {

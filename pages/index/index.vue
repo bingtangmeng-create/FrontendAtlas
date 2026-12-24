@@ -31,35 +31,32 @@
 	</view>
 </template>
 
-<script>
+<script setup>
+	import { ref } from 'vue'
+	import { onLoad } from '@dcloudio/uni-app'
 	import { getHomeEntries } from '../../data/categories.js'
 
-	export default {
-		data() {
-			return {
-				entries: []
-			}
-		},
-		onLoad() {
-			this.entries = getHomeEntries()
-		},
-		methods: {
-			formatIndex(item) {
-				const index = this.entries.findIndex((entry) => entry.id === item.id) + 1
-				return index < 10 ? '0' + index : String(index)
-			},
-			openCategory(item) {
-				if (item.children && item.children.length) {
-					uni.navigateTo({
-						url: '/pages/category/index?id=' + item.id
-					})
-					return
-				}
-				uni.navigateTo({
-					url: '/pages/list/index?id=' + item.id
-				})
-			}
+	const entries = ref([])
+
+	onLoad(() => {
+		entries.value = getHomeEntries()
+	})
+
+	function formatIndex(item) {
+		const index = entries.value.findIndex((entry) => entry.id === item.id) + 1
+		return index < 10 ? '0' + index : String(index)
+	}
+
+	function openCategory(item) {
+		if (item.children && item.children.length) {
+			uni.navigateTo({
+				url: '/pages/category/index?id=' + item.id
+			})
+			return
 		}
+		uni.navigateTo({
+			url: '/pages/list/index?id=' + item.id
+		})
 	}
 </script>
 

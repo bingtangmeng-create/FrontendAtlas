@@ -26,58 +26,61 @@
 	</view>
 </template>
 
-<script>
+<script setup>
+	import { ref, onMounted, onBeforeUnmount } from 'vue'
+	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { getCategoryById } from '../../data/categories.js'
 	import { resolvePageId } from '../../utils/page-query.js'
 
-	export default {
-		data() {
-			return {
-				category: null
-			}
-		},
-		onLoad(query) {
-			this.loadCategory(resolvePageId(query))
-		},
-		onShow() {
-			this.loadCategory(resolvePageId())
-		},
-		mounted() {
-			// #ifdef H5
-			this._onHashChange = () => {
-				this.loadCategory(resolvePageId())
-			}
-			window.addEventListener('hashchange', this._onHashChange)
-			// #endif
-		},
-		beforeUnmount() {
-			// #ifdef H5
-			window.removeEventListener('hashchange', this._onHashChange)
-			// #endif
-		},
-		methods: {
-			loadCategory(id) {
-				const category = getCategoryById(id)
-				this.category = category
-				if (!category) {
-					return
-				}
-				uni.setNavigationBarTitle({
-					title: category.name
-				})
-				if (!category.children.length) {
-					uni.redirectTo({
-						url: '/pages/list/index?id=' + category.id
-					})
-				}
-			},
-			openChild(item) {
-				uni.navigateTo({
-					url: '/pages/list/index?id=' + item.id
-				})
-			}
+	const category = ref(null)
+	let onHashChange = null
+
+	function loadCategory(id) {
+		const next = getCategoryById(id)
+		category.value = next
+		if (!next) {
+			return
+		}
+		uni.setNavigationBarTitle({
+			title: next.name
+		})
+		if (!next.children.length) {
+			uni.redirectTo({
+				url: '/pages/list/index?id=' + next.id
+			})
 		}
 	}
+
+	function openChild(item) {
+		uni.navigateTo({
+			url: '/pages/list/index?id=' + item.id
+		})
+	}
+
+	onLoad((query) => {
+		loadCategory(resolvePageId(query))
+	})
+
+	onShow(() => {
+		loadCategory(resolvePageId())
+	})
+
+	onMounted(() => {
+		// #ifdef H5
+		onHashChange = () => {
+			loadCategory(resolvePageId())
+		}
+		window.addEventListener('hashchange', onHashChange)
+		// #endif
+	})
+
+	onBeforeUnmount(() => {
+		// #ifdef H5
+		if (onHashChange) {
+			window.removeEventListener('hashchange', onHashChange)
+		}
+		// #endif
+	})
 </script>
 
 <style>

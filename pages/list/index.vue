@@ -10,8 +10,14 @@
 		</view>
 
 		<view v-if="articles.length" class="list">
-			<view v-for="item in articles" :key="item.id" class="article">
+			<view
+				v-for="item in articles"
+				:key="item.id"
+				class="article"
+				@click="openArticle(item)"
+			>
 				<text class="article-title">{{ item.title }}</text>
+				<text v-if="item.summary" class="article-summary">{{ item.summary }}</text>
 				<view class="article-meta">
 					<text v-if="item.difficulty" class="meta-chip">{{ difficultyLabel(item.difficulty) }}</text>
 					<text v-if="item.hasBestPractice" class="meta-chip meta-chip-best">最优解</text>
@@ -27,76 +33,86 @@
 	</view>
 </template>
 
-<script>
+<script setup>
+	import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+	import { onLoad, onShow } from '@dcloudio/uni-app'
 	import { getCategoryById, getDifficultyLabel } from '../../data/categories.js'
 	import { getArticlesByQuery, getArticleCategoryName } from '../../data/articles.js'
 	import { resolvePageId } from '../../utils/page-query.js'
 
-	export default {
-		data() {
-			return {
-				category: null,
-				articles: []
-			}
-		},
-		computed: {
-			headerDesc() {
-				if (!this.category) {
-					return ''
-				}
-				if (this.category.pendingChildren) {
-					return '二级子类待补充，当前先按大类浏览。'
-				}
-				if (this.category.desc) {
-					return this.category.desc
-				}
-				return '条目将标注难度，并标记是否提供最优解。'
-			},
-			emptyDesc() {
-				if (this.category && this.category.pendingChildren) {
-					return '该大类的二级子类确认后，再按子类补充正文。'
-				}
-				return '后续条目会带上难度，以及是否提供最优解。'
-			}
-		},
-		onLoad(query) {
-			this.loadList(resolvePageId(query))
-		},
-		onShow() {
-			this.loadList(resolvePageId())
-		},
-		mounted() {
-			// #ifdef H5
-			this._onHashChange = () => {
-				this.loadList(resolvePageId())
-			}
-			window.addEventListener('hashchange', this._onHashChange)
-			// #endif
-		},
-		beforeUnmount() {
-			// #ifdef H5
-			window.removeEventListener('hashchange', this._onHashChange)
-			// #endif
-		},
-		methods: {
-			loadList(id) {
-				const category = getCategoryById(id)
-				this.category = category
-				this.articles = getArticlesByQuery(category)
-				if (category) {
-					uni.setNavigationBarTitle({
-						title: category.name
-					})
-				}
-			},
-			difficultyLabel(value) {
-				return getDifficultyLabel(value)
-			},
-			categoryName(article) {
-				return getArticleCategoryName(article)
-			}
+	const category = ref(null)
+	const articles = ref([])
+	let onHashChange = null
+
+	const headerDesc = computed(() => {
+		if (!category.value) {
+			return ''
+		}
+		if (category.value.pendingChildren) {
+			return '二级子类待补充，当前先按大类浏览。'
+		}
+		if (category.value.desc) {
+			return category.value.desc
+		}
+		return '条目将标注难度，并标记是否提供最优解。'
+	})
+
+	const emptyDesc = computed(() => {
+		if (category.value && category.value.pendingChildren) {
+			return '该大类的二级子类确认后，再按子类补充正文。'
+		}
+		return '后续条目会带上难度，以及是否提供最优解。'
+	})
+
+	function loadList(id) {
+		const next = getCategoryById(id)
+		category.value = next
+		articles.value = getArticlesByQuery(next)
+		if (next) {
+			uni.setNavigationBarTitle({
+				title: next.name
+			})
 		}
 	}
+
+	function difficultyLabel(value) {
+		return getDifficultyLabel(value)
+	}
+
+	function categoryName(article) {
+		return getArticleCategoryName(article)
+	}
+
+	function openArticle(item) {
+		uni.navigateTo({
+			url: '/pages/detail/index?id=' + item.id
+		})
+	}
+
+	onLoad((query) => {
+		loadList(resolvePageId(query))
+	})
+
+	onShow(() => {
+		loadList(resolvePageId())
+	})
+
+	onMounted(() => {
+		// #ifdef H5
+		onHashChange = () => {
+			loadList(resolvePageId())
+		}
+		window.addEventListener('hashchange', onHashChange)
+		// #endif
+	})
+
+	onBeforeUnmount(() => {
+		// #ifdef H5
+		if (onHashChange) {
+			window.removeEventListener('hashchange', onHashChange)
+		}
+		// #endif
+	})
 </script>
 
 <style>
@@ -159,6 +175,14 @@
 		font-size: 30rpx;
 		font-weight: 700;
 		color: #16324f;
+	}
+
+	.article-summary {
+		display: block;
+		margin-top: 12rpx;
+		font-size: 24rpx;
+		line-height: 1.5;
+		color: #5d6d7c;
 	}
 
 	.article-meta {

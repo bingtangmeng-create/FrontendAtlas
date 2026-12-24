@@ -8,11 +8,30 @@ import { getCategoryById } from './categories.js'
  *   categoryId: string,
  *   difficulty: 'easy' | 'medium' | 'hard',
  *   hasBestPractice: boolean,
- *   tags: string[]
+ *   tags: string[],
+ *   summary: string
  * }
- * 正文后续按分类补充，当前保持空列表。
  */
-export const articles = []
+export const articles = [
+	{
+		id: 'interview-app-jsbridge',
+		title: 'JSBridge',
+		categoryId: 'interview-app',
+		difficulty: 'medium',
+		hasBestPractice: false,
+		tags: ['H5', 'uni-app', 'App'],
+		summary: 'Hybrid 场景下，App WebView 与 H5 的通信机制。正文后续补充。'
+	},
+	{
+		id: 'knowledge-app-jsbridge',
+		title: 'JSBridge',
+		categoryId: 'knowledge-app',
+		difficulty: 'medium',
+		hasBestPractice: false,
+		tags: ['H5', 'uni-app', 'App'],
+		summary: '原生 App、uni-app 与 H5 之间的 Bridge 通信。正文后续补充。'
+	}
+]
 
 export function getArticlesByQuery(category) {
 	if (!category) {
@@ -25,6 +44,13 @@ export function getArticlesByQuery(category) {
 		return articles.filter((item) => item.hasBestPractice)
 	}
 	return articles.filter((item) => item.categoryId === category.id)
+}
+
+export function getArticleById(id) {
+	if (!id) {
+		return null
+	}
+	return articles.find((item) => item.id === id) || null
 }
 
 export function getArticleCategoryName(article) {

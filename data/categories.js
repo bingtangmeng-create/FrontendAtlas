@@ -38,7 +38,9 @@ export const categoryTree = [
 			createChild('interview-vue3', 'Vue3', 'interview'),
 			createChild('interview-h5', 'H5', 'interview'),
 			createChild('interview-mp', '小程序', 'interview'),
-			createChild('interview-app', 'App', 'interview'),
+			createChild('interview-app', 'App', 'interview', {
+				desc: '原生 App 与 uni-app'
+			}),
 			createChild('interview-react', 'React', 'interview')
 		]
 	},
@@ -55,7 +57,9 @@ export const categoryTree = [
 			createChild('knowledge-vue', 'Vue', 'knowledge'),
 			createChild('knowledge-h5', 'H5', 'knowledge'),
 			createChild('knowledge-mp', '小程序', 'knowledge'),
-			createChild('knowledge-app', 'App', 'knowledge')
+			createChild('knowledge-app', 'App', 'knowledge', {
+				desc: '原生 App 与 uni-app'
+			})
 		]
 	},
 	{
