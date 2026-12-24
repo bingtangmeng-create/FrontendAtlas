@@ -11,7 +11,26 @@
 				<text v-for="tag in article.tags" :key="tag" class="tag">{{ tag }}</text>
 			</view>
 			<text class="summary">{{ article.summary }}</text>
-			<text class="pending">正文即将补充</text>
+
+			<view v-if="sections.length" class="sections">
+				<view v-for="(section, index) in sections" :key="index" class="section">
+					<text v-if="section.title" class="section-title">{{ section.title }}</text>
+					<text
+						v-for="(paragraph, pIndex) in section.paragraphs || []"
+						:key="'p-' + pIndex"
+						class="paragraph"
+					>{{ paragraph }}</text>
+					<view v-if="section.items && section.items.length" class="item-list">
+						<text
+							v-for="(item, iIndex) in section.items"
+							:key="'i-' + iIndex"
+							class="item"
+						>{{ item }}</text>
+					</view>
+					<text v-if="section.code" class="code">{{ section.code }}</text>
+				</view>
+			</view>
+			<text v-else class="pending">正文即将补充</text>
 		</view>
 		<view v-else class="empty">
 			<text class="empty-text">未找到该内容</text>
@@ -31,6 +50,10 @@
 
 	const categoryName = computed(() => {
 		return article.value ? getArticleCategoryName(article.value) : ''
+	})
+
+	const sections = computed(() => {
+		return article.value && article.value.sections ? article.value.sections : []
 	})
 
 	function loadArticle(id) {
@@ -142,6 +165,55 @@
 		font-size: 28rpx;
 		line-height: 1.7;
 		color: #3d4f5f;
+	}
+
+	.sections {
+		margin-top: 12rpx;
+	}
+
+	.section {
+		margin-top: 28rpx;
+	}
+
+	.section-title {
+		display: block;
+		font-size: 30rpx;
+		font-weight: 700;
+		color: #16324f;
+	}
+
+	.paragraph {
+		display: block;
+		margin-top: 12rpx;
+		font-size: 28rpx;
+		line-height: 1.7;
+		color: #3d4f5f;
+	}
+
+	.item-list {
+		margin-top: 8rpx;
+	}
+
+	.item {
+		display: block;
+		margin-top: 10rpx;
+		padding-left: 20rpx;
+		font-size: 26rpx;
+		line-height: 1.7;
+		color: #3d4f5f;
+	}
+
+	.code {
+		display: block;
+		margin-top: 16rpx;
+		padding: 20rpx;
+		border-radius: 12rpx;
+		font-size: 22rpx;
+		line-height: 1.6;
+		color: #16324f;
+		background: #f4f7fb;
+		white-space: pre-wrap;
+		word-break: break-all;
 	}
 
 	.pending {

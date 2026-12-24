@@ -1,4 +1,5 @@
 import { getCategoryById } from './categories.js'
+import { uniappKnowledgeArticles } from './uniapp-knowledge.js'
 
 /**
  * 内容条目约定：
@@ -9,27 +10,34 @@ import { getCategoryById } from './categories.js'
  *   difficulty: 'easy' | 'medium' | 'hard',
  *   hasBestPractice: boolean,
  *   tags: string[],
- *   summary: string
+ *   summary: string,
+ *   sections?: Array<{
+ *     title: string,
+ *     paragraphs?: string[],
+ *     items?: string[],
+ *     code?: string
+ *   }>
  * }
  */
 export const articles = [
+	...uniappKnowledgeArticles,
 	{
-		id: 'interview-app-jsbridge',
+		id: 'interview-jsbridge',
 		title: 'JSBridge',
-		categoryId: 'interview-app',
+		categoryId: 'interview-jsbridge',
 		difficulty: 'medium',
 		hasBestPractice: false,
-		tags: ['H5', 'uni-app', 'App'],
+		tags: ['JSBridge', 'H5', 'App'],
 		summary: 'Hybrid 场景下，App WebView 与 H5 的通信机制。正文后续补充。'
 	},
 	{
-		id: 'knowledge-app-jsbridge',
+		id: 'knowledge-jsbridge',
 		title: 'JSBridge',
-		categoryId: 'knowledge-app',
+		categoryId: 'knowledge-jsbridge',
 		difficulty: 'medium',
 		hasBestPractice: false,
-		tags: ['H5', 'uni-app', 'App'],
-		summary: '原生 App、uni-app 与 H5 之间的 Bridge 通信。正文后续补充。'
+		tags: ['JSBridge', 'H5', 'App'],
+		summary: '原生 App、WebView 与 H5 之间的 Bridge 通信。正文后续补充。'
 	}
 ]
 

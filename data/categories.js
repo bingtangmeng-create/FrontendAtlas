@@ -39,7 +39,13 @@ export const categoryTree = [
 			createChild('interview-h5', 'H5', 'interview'),
 			createChild('interview-mp', '小程序', 'interview'),
 			createChild('interview-app', 'App', 'interview', {
-				desc: '原生 App 与 uni-app'
+				desc: '原生 App'
+			}),
+			createChild('interview-uniapp', 'uni-app', 'interview', {
+				desc: '跨端框架面试题'
+			}),
+			createChild('interview-jsbridge', 'JSBridge', 'interview', {
+				desc: 'App 与 H5 通信'
 			}),
 			createChild('interview-react', 'React', 'interview')
 		]
@@ -58,7 +64,43 @@ export const categoryTree = [
 			createChild('knowledge-h5', 'H5', 'knowledge'),
 			createChild('knowledge-mp', '小程序', 'knowledge'),
 			createChild('knowledge-app', 'App', 'knowledge', {
-				desc: '原生 App 与 uni-app'
+				desc: '原生 App'
+			}),
+			createChild('knowledge-uniapp', 'uni-app', 'knowledge', {
+				desc: '跨端框架、路由、组件、API 与工程实践'
+			}),
+			createChild('knowledge-jsbridge', 'JSBridge', 'knowledge', {
+				desc: 'App、WebView 与 H5 通信'
+			})
+		]
+	},
+	{
+		id: 'pitfall',
+		name: '开发避坑',
+		desc: '按技术栈整理常见坑与规避方法',
+		parentId: '',
+		level: 1,
+		entry: true,
+		queryType: 'category',
+		pendingChildren: false,
+		children: [
+			createChild('pitfall-vue', 'Vue', 'pitfall', {
+				desc: 'Vue 开发中的常见问题'
+			}),
+			createChild('pitfall-react', 'React', 'pitfall', {
+				desc: 'React 开发中的常见问题'
+			}),
+			createChild('pitfall-h5', 'H5', 'pitfall', {
+				desc: 'H5 兼容、交互与发布问题'
+			}),
+			createChild('pitfall-mp', '小程序', 'pitfall', {
+				desc: '小程序开发与审核相关问题'
+			}),
+			createChild('pitfall-app', 'App', 'pitfall', {
+				desc: '原生 App 开发中的常见问题'
+			}),
+			createChild('pitfall-uniapp', 'uni-app', 'pitfall', {
+				desc: '跨端编译、条件编译与多端差异'
 			})
 		]
 	},
